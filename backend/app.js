@@ -14,9 +14,9 @@ const cors = require('cors');
 
 
 const allowedOrigins = [
-  'https://jacopeth.twilightparadox.com',
-  'https://www.jacopeth.twilightparadox.com',
-  'https://api.jacopeth.twilightparadox.com',
+  'https://jacojavascript.com',
+  'https://www.jacojavascript.com',
+  'https://api.jacojavascript.com',
   'http://localhost:3000',
   'http://localhost:3001',
 ];
