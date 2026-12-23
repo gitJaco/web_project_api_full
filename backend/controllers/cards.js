@@ -35,17 +35,15 @@ function createCard(req, res, next) {
 
 async function deleteCard(req, res, next) {
   const { id } = req.params;
+
   try {
-    const cardToDelete = await Card.findByIdAndDelete(id).orFail();
+    const cardToDelete = await Card.findOneAndDelete({
+      _id: id,
+      owner: req.user._id,
+    }).orFail();
+
     return res.send(cardToDelete);
   } catch (error) {
-    // if (error.name === 'ValidationError') {
-    //   return res.status(400).send({ message: 'Datos invalidos' });
-    // }
-    // if (error.name === 'DocumentNotFoundError') {
-    //   return res.status(404).send({ message: 'tarjeta no borrada' });
-    // }
-    // return res.status(500).send({ message: error.message });
     next(error);
   }
 }
